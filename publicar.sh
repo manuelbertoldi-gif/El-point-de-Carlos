@@ -37,8 +37,24 @@ fi
 
 rama=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)
 
-echo "· Subiendo a GitHub (rama $rama)"
-git push -u origin "$rama"
+# La tarea automática deja un commit con los datos cada 30 minutos, así que casi
+# siempre hay algo nuevo en GitHub. Nos ponemos encima antes de subir.
+echo "· Trayendo lo último de GitHub"
+git pull --rebase origin "$rama" >/dev/null 2>&1 || true
+
+echo "· Subiendo (rama $rama)"
+if ! git push origin "$rama"; then
+  echo ""
+  echo "No pude subir: falta la credencial de GitHub."
+  echo ""
+  echo "  Opción fácil: abrí GitHub Desktop, elegí este proyecto y tocá"
+  echo "               'Push origin'."
+  echo ""
+  echo "  Opción terminal: volvé a correr el script y, cuando pida usuario y"
+  echo "               contraseña, poné tu usuario y un token de"
+  echo "               https://github.com/settings/tokens con permiso 'repo'."
+  exit 1
+fi
 
 echo ""
 echo "Listo. En un minuto se actualiza solo en:"
