@@ -1,15 +1,18 @@
 #!/bin/sh
-# Deja el proyecto listo para publicar en Render.
+# Guarda los cambios y los sube a GitHub.
+# GitHub Pages los publica solo: no hay que hacer nada más.
 # Uso: ./publicar.sh
 set -e
 cd "$(dirname "$0")"
 
-echo "El Point de Carlos — preparar publicación"
+SITIO="https://manuelbertoldi-gif.github.io/El-point-de-Carlos/"
+
+echo "El Point de Carlos — publicar cambios"
 echo ""
 
 if [ ! -d .git ]; then
-  echo "· Inicializando repositorio git"
-  git init -q
+  echo "· No hay repositorio git en esta carpeta."
+  exit 1
 fi
 
 git add -A
@@ -23,37 +26,25 @@ else
   echo "· No había cambios nuevos para guardar"
 fi
 
-rama=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)
-
 if ! git remote get-url origin >/dev/null 2>&1; then
-  usuario=$(git config user.name 2>/dev/null || echo "tu-usuario")
-  usuario=$(echo "$usuario" | tr " " "-")
   echo ""
-  echo "Falta conectar con GitHub. Son tres pasos:"
+  echo "Esta carpeta no está conectada a ningún repositorio de GitHub."
+  echo "Agregá el remoto y volvé a correr el script:"
   echo ""
-  echo "  1) Creá un repositorio vacío en https://github.com/new"
-  echo "     Nombre: el-point-de-carlos   ·   Podés dejarlo privado."
-  echo ""
-  echo "  2) Conectalo y subí el código:"
-  echo "     git remote add origin https://github.com/$usuario/el-point-de-carlos.git"
-  echo "     git push -u origin $rama"
-  echo ""
-  echo "  3) Volvé a correr ./publicar.sh y te llevo a Render."
+  echo "  git remote add origin https://github.com/manuelbertoldi-gif/El-point-de-Carlos.git"
   exit 1
 fi
+
+rama=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)
 
 echo "· Subiendo a GitHub (rama $rama)"
 git push -u origin "$rama"
 
 echo ""
-echo "Listo. Últimos dos pasos en Render (gratis):"
+echo "Listo. En un minuto se actualiza solo en:"
+echo "  $SITIO"
 echo ""
-echo "  1) Entrá a https://dashboard.render.com/blueprints"
-echo "     New Blueprint Instance → elegí el repo el-point-de-carlos"
-echo "     Render lee render.yaml solo. Tocá Apply."
-echo ""
-echo "  2) En unos minutos te da la dirección:"
-echo "     https://el-point-de-carlos.onrender.com"
-echo ""
-echo "Esa es la que mandás por WhatsApp. Se instala como app en cualquier Android."
-command -v open >/dev/null 2>&1 && open "https://dashboard.render.com/blueprints" || true
+echo "Los datos del río y del clima se refrescan solos cada 30 minutos"
+echo "(los genera la tarea automática del repositorio, no hace falta subir nada)."
+
+command -v open >/dev/null 2>&1 && open "$SITIO" || true

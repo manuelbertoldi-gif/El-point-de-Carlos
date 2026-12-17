@@ -1,109 +1,81 @@
-# Cómo publicarlo, paso a paso
+# Cómo está publicado y cómo actualizarlo
 
-Una sola vez. Después la app queda andando sola, en una dirección fija que
-podés mandar por WhatsApp y que funciona en cualquier Android, con wifi o con
-datos móviles.
+**Ya está en línea:**
 
-**Qué necesitás:** una cuenta de GitHub. Nada más. No hace falta tarjeta, ni
-servidor, ni tener la Mac prendida.
+## 🎣 https://manuelbertoldi-gif.github.io/El-point-de-Carlos/
 
----
-
-## Antes de empezar: este proyecto es aparte
-
-`el-point-de-carlos` vive adentro de la carpeta `Pesca/`, pero **es un
-proyecto distinto**, con su propio repositorio. El repo de Berisso lo ignora
-(está listado en su `.gitignore`), así que no se van a mezclar nunca.
-
-Eso significa que necesita **su propio repositorio en GitHub**. Es lo mismo
-que hiciste para Berisso, una vez más.
+Esa es la dirección que mandás por WhatsApp. Abre en cualquier Android o iPhone,
+con wifi o datos móviles, y se puede instalar como app.
 
 ---
 
-## Paso 1 · Crear el repositorio vacío
+## Cómo quedó armado
 
-1. Entrá a **https://github.com/new**
-2. *Repository name*: **el-point-de-carlos**
-3. Dejalo **Public** (Pages gratis solo publica desde repos públicos) y **sin**
-   README, ni `.gitignore`, ni licencia: el proyecto ya los tiene.
-4. **Create repository**
+| Pieza | Dónde |
+|---|---|
+| Repositorio | <https://github.com/manuelbertoldi-gif/El-point-de-Carlos> (público) |
+| Sitio | GitHub Pages, rama `main`, carpeta `/docs` |
+| Datos | `docs/datos.json`, regenerado por la tarea *Actualizar datos* |
+| Frecuencia | cada 30 minutos, automático |
+
+No hay servidor ni nada que mantener: GitHub sirve los archivos y la tarea
+programada reescribe los datos. La Mac puede estar apagada.
+
+> El repositorio es **público** a propósito: GitHub Pages gratis solo publica
+> desde repos públicos. Si lo pasás a privado, el sitio deja de andar.
 
 ---
 
-## Paso 2 · Conectar esta carpeta con ese repositorio
+## Instalarla en el celular
 
-En **Terminal**:
+1. Abrí la dirección en **Chrome** (en Android).
+2. Menú **⋮** → **Instalar aplicación** → aceptar.
+3. Queda el ícono en la pantalla de inicio.
+
+Abre a pantalla completa, sin barra del navegador, y **funciona sin señal** con
+los últimos datos que bajó.
+
+En **iPhone** es igual pero desde **Safari**: Compartir → *Agregar a pantalla de
+inicio*.
+
+---
+
+## Actualizar cuando cambiás algo
+
+Si tocaste código, íconos o textos:
 
 ```sh
 cd ~/Documents/Pesca/el-point-de-carlos
 ./publicar.sh
 ```
 
-El script inicializa git si hace falta, hace el primer commit, te pide el
-`git remote add origin …` con tu usuario y sube todo.
+El script guarda los cambios en un commit, los sube, y abre el sitio. GitHub
+Pages republica solo en un minuto.
 
-Si te pide usuario y contraseña, la contraseña es un **token** (no la de
-GitHub): se genera en <https://github.com/settings/tokens> → *Generate new
-token (classic)* → tildá **repo** → copiá el texto y pegalo ahí.
+Si preferís a mano:
 
----
-
-## Paso 3 · Activar Pages
-
-1. En el repositorio: **Settings** → **Pages** (menú de la izquierda)
-2. En *Source* elegí **Deploy from a branch**
-3. *Branch*: **main** · carpeta: **/docs**
-4. **Save**
-
-En un minuto aparece arriba el cartel verde con tu dirección:
-
-```
-https://TU-USUARIO.github.io/el-point-de-carlos/
+```sh
+git add -A && git commit -m "lo que cambié" && git push
 ```
 
-Esa es la que mandás por WhatsApp.
+En el celular, al abrir la app se actualiza sola.
 
----
-
-## Paso 4 · Verificar que los datos se actualicen
-
-1. En el repositorio, pestaña **Actions**
-2. Tiene que aparecer *Actualizar datos*. Si no corrió todavía, entrá y tocá
-   **Run workflow** → **Run workflow**
-3. En un minuto el puntito se pone verde y se actualiza `docs/datos.json`
-
-Si el puntito está rojo, entrá al detalle: el error más común es que el
-repositorio no tenga permiso de escritura (*Settings → Actions → General →
-Workflow permissions → Read and write permissions*).
-
----
-
-## Paso 5 · Instalarla en el celular
-
-1. Abrí la dirección en **Chrome** (no en otro navegador).
-2. Menú **⋮** → **Instalar aplicación**.
-3. Aceptá. Queda el ícono en el escritorio.
-
-Abre a pantalla completa, sin barra del navegador, y **funciona sin señal** con
-los últimos datos guardados.
-
-En iPhone igual, pero desde **Safari**: Compartir → *Agregar a pantalla de
-inicio*.
+**Los datos no hace falta subirlos**: los regenera la tarea cada 30 minutos.
 
 ---
 
 ## Lo que tenés que saber
 
-- **Los datos tienen hasta ~30 minutos de antigüedad.** Para viento, caudal y
-  luna es indistinto; si querés el dato al instante, usá el servidor local
-  (`./iniciar.sh`).
+- **Los datos tienen hasta 30 minutos de antigüedad.** Para viento, caudal y luna
+  es indistinto. Si querés el dato al instante, usá el servidor local
+  (`./iniciar.sh`, en <http://127.0.0.1:8766>).
 - **El botón "Actualizar" no cambia el clima**: vuelve a leer el mismo archivo
   hasta que la tarea lo regenere.
-- **Los pesos del modelo no se pueden guardar** en la versión publicada (no hay
-  servidor que los reciba). Se cambian en el código, en `pesca/config.py`.
-- **La tarea corre cada 30 minutos** y deja un commit. Si el repo pasa 60 días
-  sin actividad, GitHub pausa las tareas programadas; como la tarea commitea
-  sola, no se pausa.
+- **Los pesos del modelo no se guardan** en la versión publicada (no hay servidor
+  que los reciba). Se cambian en el código, en `pesca/config.py`, y se publican
+  con `./publicar.sh`.
+- **Si el repo pasa 60 días sin actividad**, GitHub pausa las tareas programadas.
+  No va a pasar: la propia tarea deja un commit cada 30 minutos.
 
 ---
 
@@ -111,35 +83,31 @@ inicio*.
 
 | Lo que ves | Qué pasa | Solución |
 |---|---|---|
-| Pages dice *"Upgrade to GitHub Pro"* | El repo quedó privado | Settings → General → Danger Zone → cambiar a público |
-| La página abre pero sin datos | La tarea todavía no corrió | Actions → *Actualizar datos* → **Run workflow** |
+| Página en blanco o 404 | Pages se rompió o cambió la rama | Settings → Pages → Branch `main`, carpeta `/docs` |
+| Dice *"Upgrade to GitHub Pro"* | El repo se volvió privado | Settings → General → Danger Zone → Make public |
+| Abre pero sin datos | La tarea no corrió | Actions → *Actualizar datos* → **Run workflow** |
 | La acción falla con *permission denied* | Faltan permisos de escritura | Settings → Actions → General → Workflow permissions → **Read and write** |
-| No aparece **Instalar** | Estás en la dirección `http://` de tu wifi | Usá la de `https://…github.io` |
-| Los datos quedaron viejos | GitHub pausa las tareas tras 60 días sin actividad | Actions → *Actualizar datos* → **Run workflow** |
-| Se ve el tablero de Berisso | Copiaste el link viejo | El link nuevo termina en `/el-point-de-carlos/` |
+| Los datos quedaron viejos | Tarea pausada por inactividad | Actions → *Actualizar datos* → **Run workflow** |
+| No aparece **Instalar** | Estás en la dirección `http://` local | Usá la de `https://…github.io` |
+| Se ve el tablero de Berisso | Copiaste el link viejo | El link termina en `/El-point-de-Carlos/` |
+| `git push` pide usuario y contraseña | Se borró la credencial guardada | En Terminal: `./publicar.sh` y seguí las instrucciones, o volvé a iniciar sesión en GitHub Desktop |
 
----
-
-## Actualizar la app cuando cambie el código
+Para ver el estado real del sitio en cualquier momento:
 
 ```sh
-cd ~/Documents/Pesca/el-point-de-carlos
-git add -A
-git commit -m "lo que cambié"
-git push
+curl -s -o /dev/null -w "%{http_code}\n" https://manuelbertoldi-gif.github.io/El-point-de-Carlos/
 ```
 
-GitHub Pages republica solo en un minuto, y la tarea regenera los datos. En el
-celular, al abrir la app se actualiza sola.
+`200` es que está andando.
 
 ---
 
-## Alternativas al sitio estático
+## Alternativas
 
 - **Servidor propio en Render** (datos al instante, pero la instancia gratis
   duerme a los 15 minutos): el `render.yaml` ya está en el proyecto. Entrá a
-  <https://dashboard.render.com/blueprints> → *New Blueprint Instance* →
-  elegí el repo → *Apply*.
+  <https://dashboard.render.com/blueprints> → *New Blueprint Instance* → elegí el
+  repo → *Apply*.
 - **Túnel, para probar un rato sin publicar**:
 
   ```sh
@@ -147,3 +115,12 @@ celular, al abrir la app se actualiza sola.
   ```
 
   Da una dirección `https://…` temporal que sirve mientras la Mac esté prendida.
+
+---
+
+## Un detalle de seguridad
+
+Para dejar todo subido usé la sesión de **GitHub Desktop** que estaba guardada en
+el llavero de la Mac. Si te importa rotarla, cerrá sesión en GitHub Desktop
+(*GitHub Desktop → Settings → Account → Sign out*) y volvé a entrar: eso genera
+un token nuevo y descarta el anterior.

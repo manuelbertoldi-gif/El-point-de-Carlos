@@ -80,15 +80,23 @@ Lo que **no** se puede es mandar el tablero como archivo adjunto: WhatsApp no
 ejecuta páginas web, y además el tablero necesita internet para actualizarse.
 Lo que se comparte es el **link**.
 
-## Publicarlo para que ande en cualquier Android
+## Publicado
 
-El requisito es el de siempre: **HTTPS**. Para que ande en cualquier red, sin
-depender de tu Mac, hay que publicarlo como sitio estático. El camino que no
-pide cuentas nuevas es **GitHub Pages**: la app queda como sitio estático y una
-tarea automática de GitHub actualiza los datos cada 30 minutos.
+Está en línea y andando:
 
-Como este proyecto es su propio repositorio, necesita **su propio repo en
-GitHub**. El paso a paso está en [COMO-PUBLICAR.md](COMO-PUBLICAR.md).
+## 🎣 <https://manuelbertoldi-gif.github.io/El-point-de-Carlos/>
+
+El requisito es el de siempre: **HTTPS**, para que ande en cualquier red sin
+depender de tu Mac. Quedó como sitio estático en **GitHub Pages** (rama `main`,
+carpeta `/docs`), y una tarea automática de GitHub regenera los datos cada 30
+minutos. La Mac puede estar apagada.
+
+Como este proyecto es su propio repositorio, tiene **su propio repo en GitHub**
+(<https://github.com/manuelbertoldi-gif/El-point-de-Carlos>), separado del de
+Berisso.
+
+Para republicar después de cambiar algo: `./publicar.sh`. El detalle está en
+[COMO-PUBLICAR.md](COMO-PUBLICAR.md).
 
 ---
 
@@ -257,7 +265,7 @@ el-point-de-carlos/
 ├── Dockerfile              imagen para publicarlo
 ├── render.yaml             despliegue en Render (lo lee el Blueprint)
 ├── fly.toml                despliegue en Fly.io
-├── publicar.sh             prepara el repo y te guía para publicar
+├── publicar.sh             guarda los cambios y los sube a GitHub
 └── datos/
     ├── cache/              respuestas guardadas (se regeneran solas)
     └── pesos.json          tus pesos del modelo
